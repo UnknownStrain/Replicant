@@ -11,6 +11,9 @@ class DNASequenceResultOutput(QWidget):
 		l = QVBoxLayout(self)
 		l.addWidget(self.display)
 
+	def Add_mRNASeq(self, mRNA_seq: str):
+		self.display.insertHtml(f"mRNA strand:<br>" \
+		"<i>5'</i>&nbsp;{mRNA_seq} 3'")
 
 	def SetInvalidInput(self):
 		self.display.setText("Invalid DNA sequence")

@@ -21,9 +21,12 @@ class DNASeqController:
 			if not ok:
 				self.view.ui.resultOutput.SetInvalidInput()
 				return
+			# dnaInfo = model.GetDNAInfo(seq)
+			mRNA = model.Generate_mRNASeq(seq)
+			self.view.ui.resultOutput.Add_mRNASeq(mRNA)
 			
 		except NotImplementedError as e:
 			logger.exception(e)
 
 	def OnReset(self):
-		pass
+		self.view.ui.resultOutput.Reset()
